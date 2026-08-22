@@ -1,15 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+
+@font-face {
+    font-family: Figtree;
+    src: url(./assets/fonts/Figtree-VariableFont_wght.ttf);
+}
 
 :root{
     /*typography*/
     --font-family: 'Figtree', sans-serif;
 
-    --fs-h1: 24px;
-    --fs-p: 16px;
-    --fs-p-small: 14px;
+    --fs-h1: calc((20/16) * 1rem); /* 20px */
+    --fs-p: calc(var(--fs-h1, 20px) - 4); /*16px*/
+    --fs-p-small: calc(var(--fs-h1, 20px) - 6); /*14px*/
 
-    --fw-regular: 500;
     --fw-bold: 800;
+    --fw-regular: calc(var(--fw-bold, 800) - 300); /*500*/
+    
 
     /*colors*/
     --color-primary: #f4d04e;
@@ -19,14 +24,14 @@
 
     /*border radius*/
     --border-radius: 20px;
-    --br-medium: calc(var(--border-radius, 20px) / 2);
-    --br-small: calc(var(--border-radius, 20px) / 5);
+    --br-medium: calc(var(--border-radius, 20px) / 2); /* 10px */
+    --br-small: calc(var(--border-radius, 20px) / 5); /* 4px */
 
     /*spacing*/
     --spacing-300: 24px;
-    --spacing-150: 12px;
-    --spacing-100: 8px;
-    --spacing-50: 4px;
+    --spacing-150: calc(var(--spacing-300, 24px) / 2); /*12px */
+    --spacing-100: calc(var(--spacing-300, 24px) / 3); /* 8px */
+    --spacing-50: calc(var(--spacing-300, 24px) / 6); /* 4px */
 }
 
 /*global styles*/
@@ -52,25 +57,21 @@ main{
     margin: 0 var(--spacing-300, 24px);
 }
 
-figure{
-    margin: 0;
-}
-
-.card-image img{
+.card-image {
     width: 100%;
     height: 100%;
     border-radius: var(--br-medium, 10px);
 }
 
 .card-content{
-    margin-top: var(--spacing-100, 8px);
+    margin-top: var(--spacing-300, 24px);
 }
 
-.card-content h1,h2,p{
+.card-content h1,p{
     margin: 0;
 }
 
-.card-title{
+.card-category{
     font-size: var(--fs-p-small, 14px);
     font-weight: var(--fw-bold, 800);
     color: var(--color-gray-950, #090a0d);
@@ -85,20 +86,28 @@ figure{
     font-weight: var(--fw-regular, 500);
     color: var(--color-gray-950, #090a0d);
     margin-top: var(--spacing-150, 12px);
+    display: block;
+    line-height: 150%;
 }
 
 
-
-.card-subtitle{
+.card-title{
     font-size: var(--fs-h1, 24px);
     font-weight: var(--fw-bold, 800);
     color: var(--color-gray-950, #090a0d);
     margin-top: var(--spacing-150, 12px);
+    line-height: 110%;
+    text-decoration: none;
 }
 
-.card-subtitle:hover{
+.card-title:hover{
     color: var(--color-primary, #f4d04e);
     cursor: pointer;
+}
+
+.card-title:focus-visible{
+    outline: 3px solid var(--color-gray-950);
+    outline-offset: 4px;
 }
 
 .card-text{
